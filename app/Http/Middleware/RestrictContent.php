@@ -66,14 +66,6 @@ class RestrictContent
             ];
         }
 
-        if ($endpoint == 'products') {
-            $restrictions[] = [
-                'term' => [
-                    'active' => true,
-                ],
-            ];
-        }
-
         if ($endpoint == 'exhibitions') {
             $restrictions[] = [
                 'bool' => [
