@@ -59,7 +59,7 @@ Represents a work of art in our collections. For a description of all the endpoi
 * `artwork_type_title` *string* - The kind of object or work (e.g. Painting, Sculpture, Book)
 * `artwork_type_id` *number* - Unique identifier of the kind of object or work
 * `department_title` *string* - Name of the curatorial department that this work belongs to
-* `department_id` *number* - Unique identifier of the curatorial department that this work belongs to
+* `department_id` *string* - Unique identifier of the curatorial department that this work belongs to
 * `artist_id` *integer* - Unique identifier of the preferred artist/culture associated with this work
 * `artist_title` *string* - Name of the preferred artist/culture associated with this work
 * `alt_artist_ids` *array* - Unique identifiers of the non-preferred artists/cultures associated with this work
@@ -318,6 +318,7 @@ A pictorial representation of a collections resource, like an artwork, artist, e
 * `api_model` *string* - REST API resource type or endpoint
 * `api_link` *string* - REST API link for this resource
 * `title` *string* - The name of this resource
+* `display_title` *string* - The audience-facing title of the asset
 * `type` *string* - Type always takes one of the following values: image, sound, text, video
 * `alt_text` *string* - Alternative text for the asset to describe it to people with low or no vision
 * `content` *string* - Text of or URL to the contents of this asset
@@ -354,6 +355,7 @@ A moving image representation of a collections resource, like an artwork, artist
 * `api_model` *string* - REST API resource type or endpoint
 * `api_link` *string* - REST API link for this resource
 * `title` *string* - The name of this resource
+* `display_title` *string* - The audience-facing title of the asset
 * `type` *string* - Type always takes one of the following values: image, sound, text, video
 * `alt_text` *string* - Alternative text for the asset to describe it to people with low or no vision
 * `content` *string* - Text of or URL to the contents of this asset
@@ -381,6 +383,7 @@ Audio that represents a collections resource, like an artwork, artist, exhibitio
 * `api_model` *string* - REST API resource type or endpoint
 * `api_link` *string* - REST API link for this resource
 * `title` *string* - The name of this resource
+* `display_title` *string* - The audience-facing title of the asset
 * `type` *string* - Type always takes one of the following values: image, sound, text, video
 * `alt_text` *string* - Alternative text for the asset to describe it to people with low or no vision
 * `content` *string* - Text of or URL to the contents of this asset
@@ -408,6 +411,7 @@ Text that represents a collections resource, like an artwork, artist, exhibition
 * `api_model` *string* - REST API resource type or endpoint
 * `api_link` *string* - REST API link for this resource
 * `title` *string* - The name of this resource
+* `display_title` *string* - The audience-facing title of the asset
 * `type` *string* - Type always takes one of the following values: image, sound, text, video
 * `alt_text` *string* - Alternative text for the asset to describe it to people with low or no vision
 * `content` *string* - Text of or URL to the contents of this asset
@@ -904,6 +908,23 @@ An event on the website For a description of all the endpoints available for thi
 * `source_updated_at` *ISO 8601 date and time* - Date and time the resource was updated in the source system
 * `updated_at` *ISO 8601 date and time* - Date and time the record was updated in the aggregator database
 * `timestamp` *ISO 8601 date and time* - Date and time the record was updated in the aggregator search index
+
+
+
+### Changes
+
+#### Changes
+
+One entry in the log of changes to public API fields. For a description of all the endpoints available for this resource, see [here](#changes).
+
+* `id` *number* - Unique identifier of this change log entry
+* `resource` *string* - Endpoint of the record that changed, e.g. `artworks`
+* `record_id` *string* - Identifier of the record that changed
+* `event` *string* - One of `created`, `updated`, or `deleted`
+* `field` *string* - Name of the API field that changed. Null for `created` and `deleted` events.
+* `old_value` *string* - Value of the field before the change. Non-string values are JSON-encoded.
+* `new_value` *string* - Value of the field after the change. Non-string values are JSON-encoded.
+* `detected_at` *ISO 8601 date and time* - Date and time the change was detected. Changes detected together share this value.
 
 
 
