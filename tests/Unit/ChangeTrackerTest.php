@@ -177,4 +177,24 @@ class ChangeTrackerTest extends TestCase
         // Only endpoints with `track_changes` get the sub-endpoint
         $this->getJson('api/v1/agents/1/changes')->assertNotFound();
     }
+
+    #[Test]
+    public function it_shows_a_single_change(): void
+    {
+        $artwork = $this->make(Artwork::class, ['title' => 'Old Title']);
+        $this->artisan('changes:detect')->assertSuccessful();
+
+        $artwork->title = 'New Title';
+        $artwork->save();
+        $this->artisan('changes:detect')->assertSuccessful();
+
+        $change = RecordChange::where('record_id', $artwork->id)->firstOrFail();
+
+        $response = $this->getJson('api/v1/changes/' . $change->id);
+        $response->assertSuccessful();
+
+        $data = $response->json()['data'];
+        $this->assertEquals($change->id, $data['id']);
+        $this->assertEquals('New Title', $data['new_value']);
+    }
 }

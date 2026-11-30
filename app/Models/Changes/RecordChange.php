@@ -47,4 +47,15 @@ class RecordChange extends BaseModel
     {
         return $query->where('detected_at', '>=', $since);
     }
+
+    /**
+     * Used by the generic controller handlers (e.g. `changes/{id}`). The change log has
+     * no `updated_at` column, so sort by when the change was detected instead.
+     */
+    public function scopeByLastMod($query)
+    {
+        return $query
+            ->orderBy($this->getTable() . '.detected_at', 'desc')
+            ->orderBy($this->getTable() . '.' . $this->getKeyName(), 'desc');
+    }
 }
