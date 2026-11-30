@@ -27,6 +27,7 @@ abstract class BaseCommand extends AbstractCommand
             'Dsc' => 'Digital Scholarly Catalogs',
             'StaticArchive' => 'Static Archive',
             'Web' => 'Website',
+            'Changes' => 'Changes',
         ];
     }
 

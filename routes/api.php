@@ -72,8 +72,9 @@ Route::group(['prefix' => 'v1'], function () {
     }
 
     // Log of changes to resources with `track_changes` enabled. Registered after the loop above
-    // so it replaces the generic `changes` listing, which sorts by an `updated_at` column the
-    // change log doesn't have. `changes/{id}` and `changes/search` still use the generic handlers.
+    // so it replaces the generic `changes` listing with one that supports the `resource`, `ids`
+    // (by record id) and `since` filters. `changes/{id}` and `changes/search` still use the
+    // generic handlers, which sort via `RecordChange::scopeByLastMod()`.
     Route::any('changes', [ChangeController::class, 'changes']);
     Route::any('{resource}/{id}/changes', [ChangeController::class, 'recordChanges'])
         ->whereIn('resource', app('Resources')->getTrackedEndpoints());

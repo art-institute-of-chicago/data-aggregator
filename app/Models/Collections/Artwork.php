@@ -657,15 +657,20 @@ class Artwork extends CollectionsModel
      */
     public function docExtra()
     {
-        $endpointAsCopyText = $this->endpointAsCopyText();
-
-        // Title
         $doc = '##### `GET ' . $this->endpointPath(['extraPath' => '{id}/manifest[.json]']) . "`\n\n";
 
         $doc .= "A representation of this artwork in the IIIF Presentation API format.\n\n";
 
         if ($id = $this->exampleId()) {
             $doc .= $this->docExampleOutput(['id' => $id, 'extraPath' => 'manifest.json', 'extraAtEnd' => true]);
+        }
+
+        $doc .= '##### `GET ' . $this->endpointPath(['extraPath' => '{id}/changes']) . "`\n\n";
+
+        $doc .= "A log of changes made on this artwork.\n\n";
+
+        if ($id = $this->exampleId()) {
+            $doc .= $this->docExampleOutput(['id' => '111281', 'extraPath' => 'changes', 'extraAtEnd' => true]);
         }
 
         return $doc;

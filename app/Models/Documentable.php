@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Laminas\Code\Reflection\ClassReflection;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use App\Scopes\PublishedScope;
 
@@ -403,7 +404,9 @@ trait Documentable
 
         $doc = '::: details Example request: ' . $appUrl . self::$NL;
 
-        $response = json_decode(file_get_contents($appUrl));
+        $response = Http::withHeaders([
+            'AIC-User-Agent' => 'data-aggregator/' . config('aic.version'),
+        ])->get($appUrl)->object();
         sleep(1); // Throttle requests to the API
 
         // For brevity, only show the first few results
