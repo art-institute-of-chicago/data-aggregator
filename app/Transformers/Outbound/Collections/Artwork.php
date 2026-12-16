@@ -899,7 +899,6 @@ class Artwork extends BaseTransformer
                 'value' => function ($item) {
                     return $item->imageEmbedding?->embedding->toArray() ?? [];
                 },
-                'is_restricted' => true,
             ],
             'text_embedding' => [
                 'doc' => 'The generated embeddings of artwork text',
