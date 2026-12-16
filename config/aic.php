@@ -147,6 +147,8 @@ return [
 
     'embeddings' => [
         'process_on_import' => env('PROCESS_EMBEDDINGS_ON_IMPORT', false),
+        'image_embedding_source' => env('AI_IMAGE_EMBEDDING_SOURCE', ''),
+        'image_embedding_source_display' => env('AI_IMAGE_EMBEDDING_SOURCE_DISPLAY', ''),
     ],
 
     'shop' => [

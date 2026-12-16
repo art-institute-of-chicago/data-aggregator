@@ -883,6 +883,22 @@ class Artwork extends BaseTransformer
                     return $item->sites->pluck('id');
                 },
             ],
+            'image_embedding_source' => [
+                'doc' => 'The model used to generate the image_embedding field',
+                'type' => 'string',
+                'elasticsearch' => 'keyword',
+                'value' => function () {
+                    return config('aic.embeddings.image_embedding_source');
+                },
+            ],
+            'image_embedding_source_display' => [
+                'doc' => 'Readable description of the model used to generate the image_embedding field',
+                'type' => 'string',
+                'elasticsearch' => 'keyword',
+                'value' => function () {
+                    return config('aic.embeddings.image_embedding_source_display');
+                },
+            ],
             'image_embedding' => [
                 'doc' => 'The generated embeddings describing the artwork image',
                 'type' => 'vector',
