@@ -25,7 +25,7 @@ class DumpExport extends AbstractDumpCommand
 
         $this->dumpResourcesInParallel($endpoints->all(), max(1, (int) $this->option('parallel')));
 
-        $this->convertToParquet($endpoints->all());
+        $this->convertToParquet($endpoints->push(DumpResources::$artworkImageEmbeddingFileName)->all());
     }
 
     /**

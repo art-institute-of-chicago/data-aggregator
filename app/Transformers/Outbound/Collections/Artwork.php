@@ -883,6 +883,22 @@ class Artwork extends BaseTransformer
                     return $item->sites->pluck('id');
                 },
             ],
+            'image_embedding_source' => [
+                'doc' => 'The model used to generate the image_embedding field',
+                'type' => 'string',
+                'elasticsearch' => 'keyword',
+                'value' => function () {
+                    return config('aic.embeddings.image_embedding_source');
+                },
+            ],
+            'image_embedding_source_display' => [
+                'doc' => 'Readable description of the model used to generate the image_embedding field',
+                'type' => 'string',
+                'elasticsearch' => 'keyword',
+                'value' => function () {
+                    return config('aic.embeddings.image_embedding_source_display');
+                },
+            ],
             'image_embedding' => [
                 'doc' => 'The generated embeddings describing the artwork image',
                 'type' => 'vector',
@@ -899,7 +915,6 @@ class Artwork extends BaseTransformer
                 'value' => function ($item) {
                     return $item->imageEmbedding?->embedding->toArray() ?? [];
                 },
-                'is_restricted' => true,
             ],
             'text_embedding' => [
                 'doc' => 'The generated embeddings of artwork text',
@@ -989,7 +1004,7 @@ class Artwork extends BaseTransformer
 
     public function getLicenseText()
     {
-        return 'The `description` field in this response is licensed under a Creative Commons Attribution 4.0 Generic License (CC-By) and the Terms and Conditions of artic.edu. All other data '
+        return 'The `description` field in this response is licensed under a Creative Commons Attribution 4.0 Generic License (CC-By) and the Terms and Conditions of artic.edu. The `image_embedding` field in this response is licensed under ​the Terms and Conditions of artic.edu. All other data '
          . Str::after($this->cc0LicenseText(), 'The data ');
     }
 }

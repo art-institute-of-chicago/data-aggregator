@@ -13,6 +13,8 @@ class DumpResources extends AbstractDumpCommand
 
     protected $description = 'Dump local/json endpoints';
 
+    public static $artworkImageEmbeddingFileName = 'artwork-image-embeddings';
+
     public function handle()
     {
         // Not an ideal solution, but some models are really heavy
@@ -49,6 +51,12 @@ class DumpResources extends AbstractDumpCommand
             Storage::disk('dumps')->delete($filePathJsonl);
             $handleJsonl = fopen($this->getDumpPath($filePathJsonl), 'w');
 
+            if ($resource['endpoint'] == 'artworks') {
+                $filePathImageEmbeddingsJsonl = $relativeDumpPathJsonl . "/" . static::$artworkImageEmbeddingFileName . ".jsonl";
+                Storage::disk('dumps')->delete($filePathImageEmbeddingsJsonl);
+                $handleImageEmbeddingsJsonl = fopen($this->getDumpPath($filePathImageEmbeddingsJsonl), 'w');
+            }
+
             // These are the same for every record, so only look them up once
             $licenseText = $resource['transformer']->getLicenseText();
             $licenseLinks = $resource['transformer']->getLicenseLinks();
@@ -81,6 +89,20 @@ class DumpResources extends AbstractDumpCommand
                 // JSONL
                 fwrite($handleJsonl, json_encode($record, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
 
+                if ($resource['endpoint'] == 'artworks') {
+                    fwrite($handleImageEmbeddingsJsonl, json_encode([
+                        'api_model' => $resource['endpoint'],
+                        'api_link' => url('api/v1/' . $resource['endpoint'] . '/' . $record['id']),
+                        'id' => $record['id'],
+                        'title' => $record['title'],
+                        'image_embedding' => $record['image_embedding'],
+                        'image_embedding_source' => $record['image_embedding_source'],
+                        'image_embedding_source_display' => $record['image_embedding_source_display'],
+                        'license_text' => $licenseText,
+                        'license_links' => $licenseLinks,
+                    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
+                }
+
                 $bar->advance();
             }
 
@@ -90,7 +112,7 @@ class DumpResources extends AbstractDumpCommand
         });
 
         if (!$this->option('skip-parquet')) {
-            $this->convertToParquet($resources->pluck('endpoint')->all());
+            $this->convertToParquet($resources->pluck('endpoint')->push(static::$artworkImageEmbeddingFileName)->all());
         }
     }
 
