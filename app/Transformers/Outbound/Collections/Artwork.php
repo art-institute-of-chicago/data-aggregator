@@ -1004,7 +1004,7 @@ class Artwork extends BaseTransformer
 
     public function getLicenseText()
     {
-        return 'The `description` field in this response is licensed under a Creative Commons Attribution 4.0 Generic License (CC-By) and the Terms and Conditions of artic.edu. All other data '
+        return 'The `description` field in this response is licensed under a Creative Commons Attribution 4.0 Generic License (CC-By) and the Terms and Conditions of artic.edu. The `image_embedding` field in this response is licensed under ​the Terms and Conditions of artic.edu. All other data '
          . Str::after($this->cc0LicenseText(), 'The data ');
     }
 }
